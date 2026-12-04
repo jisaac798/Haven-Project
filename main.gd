@@ -24,6 +24,9 @@ const BRAINROT_SOURCE: Texture2D = preload("res://assets/Enemies/Brainrot.png")
 var rng := RandomNumberGenerator.new()
 var player_pos := Vector2(1700, 1230)
 var day := 1
+const DAILY_ENEMY_MULTIPLIER := 1.05
+const ENEMY_COUNT_MULTIPLIER := 1.1
+const SPAWN_INTERVAL_MULTIPLIER := 0.99
 var night_number := 0
 var night_elapsed := 0.0
 var coins := 24
@@ -906,8 +909,7 @@ func _update_chickens(delta: float) -> void:
 		chicken.pos = chicken.pos.move_toward(chicken.target, 16.0 * delta)
 func _night_spawning(delta: float) -> void:
 	spawn_timer -= delta
-	var max_enemies := 2 + day
-	if spawn_timer <= 0 and enemies.size() < max_enemies:
+	if spawn_timer <= 0:
 		var p := Vector2.ZERO
 		var spawn_found := false
 		for attempt in range(32):
@@ -924,8 +926,8 @@ func _night_spawning(delta: float) -> void:
 		var kind := "orc" if rng.randf() < 0.5 else "soldier"
 		if roll == 67: kind = "67"
 		elif roll <= 2: kind = "tung"
-		enemies.append({"pos": p, "hp": 2 + floori(float(day - 2) / 7.0), "speed": rng.randf_range(32, 48) + day * 1.2, "kind": kind, "attack": 0.0})
-		spawn_timer = maxf(2.4, 7.0 - day * 0.35)
+		enemies.append({"pos": p, "hp": int(ceil(2.0 * pow(ENEMY_COUNT_MULTIPLIER, day))), "speed": (rng.randf_range(32, 48) + day * 1.2) * pow(DAILY_ENEMY_MULTIPLIER, day), "kind": kind, "attack": 0.0})
+		spawn_timer = 7.0 * pow(SPAWN_INTERVAL_MULTIPLIER, day)
 
 func _move_enemies(delta: float) -> void:
 	for i in range(enemies.size() - 1, -1, -1):
@@ -938,12 +940,12 @@ func _move_enemies(delta: float) -> void:
 		e.attack = maxf(0, e.attack - delta)
 		if e.attack == 0:
 			if e.pos.distance_to(player_pos) < 46:
-				player_hp = maxf(0, player_hp - (12.0 + day * 0.7))
+				player_hp = maxf(0, player_hp - (12.0 + day * 0.7) * pow(DAILY_ENEMY_MULTIPLIER, day))
 				e.attack = 1.0
 				msg = "¡Te golpearon! Vida: %d/%d" % [int(player_hp), int(_max_player_hp())]
 				msg_timer = 1.2
 			elif e.pos.distance_to(HOUSE_POS) < 68:
-				house_hp = maxf(0, house_hp - (2.0 + day * 0.2))
+				house_hp = maxf(0, house_hp - (2.0 + day * 0.2) * pow(DAILY_ENEMY_MULTIPLIER, day))
 				e.attack = 1.3
 		enemies[i] = e
 		if e.hp <= 0: enemies.remove_at(i)
