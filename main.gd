@@ -76,6 +76,7 @@ var soldier_walk: Texture2D
 var brainrot_sheet: Texture2D
 var chicken_sprite: Texture2D
 var chickens: Array[Dictionary] = []
+var eggs := 0
 var grass_texture: Texture2D
 var road_tile_texture: Texture2D
 var rock_path_texture: Texture2D
@@ -423,6 +424,7 @@ func _refresh_popup() -> void:
 		for i in range(4):
 			var count: int = produce_counts[i]
 			_add_popup_button("Vender %s x%d  ·  %d monedas" % [SEED_NAMES[i], count, count * CROP_PRICES[i]], _sell_crop.bind(i), count <= 0)
+		_add_popup_button("Vender huevos x%d · %d monedas" % [eggs, eggs * 5], _sell_eggs, eggs <= 0)
 	elif popup_mode == "upgrade":
 		popup_title.text = "Tienda de mejoras"
 		popup_info.text = "Monedas: %d   ·   Espada: %s   ·   Vida: %d/%d" % [coins, SWORD_NAMES[sword_level], int(player_hp), int(_max_player_hp())]
@@ -495,6 +497,15 @@ func _set_inventory_slot(index: int, item: int) -> void:
 	if index < HOTBAR_SLOTS: quick_slots[index] = item
 	else: backpack_slots[index - HOTBAR_SLOTS] = item
 
+func _sell_eggs() -> void:
+	var sold := eggs
+	if sold <= 0: return
+	var earned := sold * 5
+	eggs = 0
+	coins += earned
+	msg = "Vendiste %d huevos por %d monedas." % [sold, earned]
+	msg_timer = 4
+	_refresh_popup()
 func _sell_crop(seed_id: int) -> void:
 	var sold: int = produce_counts[seed_id]
 	if sold <= 0: return
@@ -609,7 +620,7 @@ func _generate_world() -> void:
 	for coop in [Vector2(1650, 1040), Vector2(1980, 1040), Vector2(2020, 1450)]:
 		for chicken_index in range(3):
 			var home: Vector2 = coop + Vector2(chicken_index * 8, 0)
-`t`t`tchickens.append({"home": home, "pos": home, "target": home, "timer": 1.0})
+			chickens.append({"home": home, "pos": home, "target": home, "timer": 1.0})
 	for i in range(6): planted.append(null)
 	var safe_areas := [HOUSE_POS, MARKET_POS, UPGRADE_POS, FARM_POS, Vector2(1650, 1040), Vector2(1980, 1040), Vector2(2020, 1450), Vector2(1735, 1190), Vector2(1560, 1320), Vector2(1410, 1260), Vector2(1260, 1430), Vector2(1100, 1380), Vector2(950, 1540), Vector2(790, 1510), Vector2(640, 1640), Vector2(610, 1650), Vector2(1890, 1090), Vector2(2050, 970), Vector2(2200, 1040), Vector2(2390, 850), Vector2(2550, 900), Vector2(2730, 710), Vector2(2890, 665), Vector2(2960, 650)]
 	for i in range(420):
@@ -653,14 +664,14 @@ func _process(delta: float) -> void:
 		if night_elapsed >= 30.0 + night_number * 5.0:
 			is_night = false
 			night_number += 1
-	eggs += chickens.size()
+			eggs += chickens.size()
 			night_elapsed = 0
 			day += 1
 			enemies.clear()
 			player_hp = _max_player_hp()
 			for crop_index in range(planted.size()):
 				if planted[crop_index] != null:
-					planted[crop_index].growth = minf(7.0, planted[crop_index].growth + 1.0)
+					planted[crop_index].growth = minf(1.0, planted[crop_index].growth + 1.0)
 			msg = "Amaneció el día %d. E en casa para saltar a la siguiente noche." % day
 			msg_timer = 5.0
 	else:
@@ -866,7 +877,7 @@ func _interact() -> void:
 	for i in range(planted.size()):
 		var p := _garden_plot_position(i)
 		if player_pos.distance_to(p) < 42:
-			if planted[i] != null and planted[i].growth >= 7:
+			if planted[i] != null and planted[i].growth >= 1:
 				var crop_id: int = planted[i].crop
 				planted[i] = null
 				seed_counts[crop_id] += 1
@@ -874,11 +885,11 @@ func _interact() -> void:
 				harvest_total += 1
 				msg = "¡Cosechaste %s! Recibiste 1 semilla y 1 plantación." % SEED_NAMES[crop_id]
 			elif planted[i] != null:
-				msg = "Crece durante 7 días. Día %d/7." % int(planted[i].growth)
+				msg = "Crece durante 1 día. Día %d/1." % int(planted[i].growth)
 			elif seed_counts[selected_seed] > 0:
 				seed_counts[selected_seed] -= 1
 				planted[i] = {"pos": p, "growth": 0.0, "crop": selected_seed}
-				msg = "Sembraste %s. Madurará al pasar siete noches." % SEED_NAMES[selected_seed]
+				msg = "Sembraste %s. Madurará en un día." % SEED_NAMES[selected_seed]
 			else: msg = "No tienes semillas de %s. Pulsa Q para cambiar de variedad." % SEED_NAMES[selected_seed]
 			msg_timer = 3
 			_refresh_hotbar()
@@ -1064,7 +1075,7 @@ func _new_game() -> void:
 func _update_hud() -> void:
 	if hud == null: return
 	var phase := "NOCHE (%ds)" % int(ceil(30.0 + night_number * 5.0 - night_elapsed)) if is_night else "DÍA (infinito)"
-	hud.text = "DÍA %d · %s    Semillas: %d (%s: %d)    Monedas: %d" % [day, phase, _total_seeds(), SEED_NAMES[selected_seed], seed_counts[selected_seed], coins]
+	hud.text = "DÍA %d · %s    Huevos: %d    Semillas: %d (%s: %d)    Monedas: %d" % [day, phase, eggs, _total_seeds(), SEED_NAMES[selected_seed], seed_counts[selected_seed], coins]
 	player_health_bar.max_value = _max_player_hp()
 	player_health_bar.value = player_hp
 	player_health_label.text = "Jugador  %d / %d" % [int(player_hp), int(_max_player_hp())]
@@ -1107,7 +1118,7 @@ func _draw() -> void:
 		draw_rect(Rect2(p - Vector2(12, 11), Vector2(24, 22)), Color("95633e"))
 		if planted[i] != null:
 			var age_days: float = planted[i].growth
-			var g: float = clampf(age_days / 7.0, 0.0, 1.0)
+			var g: float = clampf(age_days / 1.0, 0.0, 1.0)
 			var crop_id: int = planted[i].crop
 			var row_y := 16 + crop_id * 32
 			var source := Rect2(128 + crop_id * 16, row_y, 16, 16) if age_days >= 7 else Rect2(clampi(int(g * 5.99), 0, 5) * 16, row_y, 16, 16)
