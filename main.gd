@@ -75,6 +75,7 @@ var orc_walk: Texture2D
 var soldier_walk: Texture2D
 var brainrot_sheet: Texture2D
 var chicken_sprite: Texture2D
+var chickens: Array[Dictionary] = []
 var grass_texture: Texture2D
 var road_tile_texture: Texture2D
 var rock_path_texture: Texture2D
@@ -605,6 +606,10 @@ func _generate_world() -> void:
 	rocks.clear()
 	pickups.clear()
 	planted.clear()
+	for coop in [Vector2(1650, 1040), Vector2(1980, 1040), Vector2(2020, 1450)]:
+		for chicken_index in range(3):
+			var home: Vector2 = coop + Vector2(chicken_index * 8, 0)
+`t`t`tchickens.append({"home": home, "pos": home, "target": home, "timer": 1.0})
 	for i in range(6): planted.append(null)
 	var safe_areas := [HOUSE_POS, MARKET_POS, UPGRADE_POS, FARM_POS, Vector2(1650, 1040), Vector2(1980, 1040), Vector2(2020, 1450), Vector2(1735, 1190), Vector2(1560, 1320), Vector2(1410, 1260), Vector2(1260, 1430), Vector2(1100, 1380), Vector2(950, 1540), Vector2(790, 1510), Vector2(640, 1640), Vector2(610, 1650), Vector2(1890, 1090), Vector2(2050, 970), Vector2(2200, 1040), Vector2(2390, 850), Vector2(2550, 900), Vector2(2730, 710), Vector2(2890, 665), Vector2(2960, 650)]
 	for i in range(420):
@@ -648,6 +653,7 @@ func _process(delta: float) -> void:
 		if night_elapsed >= 30.0 + night_number * 5.0:
 			is_night = false
 			night_number += 1
+	eggs += chickens.size()
 			night_elapsed = 0
 			day += 1
 			enemies.clear()
@@ -659,6 +665,7 @@ func _process(delta: float) -> void:
 			msg_timer = 5.0
 	else:
 		house_hp = minf(_max_house_hp(), house_hp + delta * 1.25)
+	_update_chickens(delta)
 	var previous_player_pos := player_pos
 	if not shop_open: _move_player(delta)
 	camera.position = player_pos
@@ -879,6 +886,13 @@ func _interact() -> void:
 
 func _garden_plot_position(index: int) -> Vector2:
 	return FARM_POS + Vector2((index % 3) * 40 - 40, floori(float(index) / 3.0) * 42)
+func _update_chickens(delta: float) -> void:
+	for chicken in chickens:
+		chicken.timer -= delta
+		if chicken.timer <= 0.0:
+			chicken.target = chicken.home + Vector2(rng.randf_range(-30, 30), rng.randf_range(-18, 18))
+			chicken.timer = rng.randf_range(1.5, 4.0)
+		chicken.pos = chicken.pos.move_toward(chicken.target, 16.0 * delta)
 func _night_spawning(delta: float) -> void:
 	spawn_timer -= delta
 	var max_enemies := 2 + day
@@ -1034,6 +1048,7 @@ func _restart_run() -> void:
 	start_screen.visible = false
 
 func _new_game() -> void:
+	eggs = 0
 	day = 1; night_number = 0; night_elapsed = 0; coins = 24; seeds_found = 1; seed_counts = [1, 0, 0, 0]; produce_counts = [0, 0, 0, 0]; selected_seed = 0; sword_equipped = false; quick_slots = [ITEM_SWORD, 0, 1, 2, 3]; backpack_slots = [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]; planted.clear()
 	enemies.clear(); house_hp = 400; player_hp = 500; player_life_level = 0; sword_level = 0; grow_level = 0; fence_level = 0; life_level = 0; drop_level = 0
 	player_pos = Vector2(1700, 1230); game_over = false; shop_open = false; is_night = false

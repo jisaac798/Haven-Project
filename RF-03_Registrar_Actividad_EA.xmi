@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1">
+  <xmi:Documentation exporter="Codex" exporterVersion="1.0"/>
+  <uml:Model xmi:type="uml:Model" xmi:id="EAID_MODEL_RF03_01" name="RF-03 - Registrar actividad" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="EAPK_RF03_01" name="RF-03 - Registrar actividad" visibility="public">
+      <packagedElement xmi:type="uml:Class" xmi:id="EAID_ACTIVIDAD_01" name="Actividad" visibility="public">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_ACT_NOMBRE" name="nombre" visibility="private" isReadOnly="false" isStatic="false" isDerived="false" lower="1" upper="1">
+          <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_ACT_CATEGORIA" name="categoria" visibility="private" isReadOnly="false" isStatic="false" isDerived="false" lower="1" upper="1">
+          <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_ACT_FECHA" name="fecha" visibility="private" isReadOnly="false" isStatic="false" isDerived="false" lower="1" upper="1">
+          <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#Date"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_ACT_HORAS" name="horasRealizadas" visibility="private" isReadOnly="false" isStatic="false" isDerived="false" lower="1" upper="1">
+          <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#Real"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_ACT_HORARIO" name="horario" visibility="private" isReadOnly="false" isStatic="false" isDerived="false" lower="0" upper="1">
+          <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_ACT_DESCRIPCION" name="descripcion" visibility="private" isReadOnly="false" isStatic="false" isDerived="false" lower="0" upper="1">
+          <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String"/>
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="EAID_REGISTRO_01" name="RegistroActividades" visibility="public">
+        <ownedOperation xmi:type="uml:Operation" xmi:id="EAID_REG_OP" name="registrarActividad" visibility="public" isQuery="false" concurrency="sequential">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="EAID_REG_PARAM_ACT" name="actividad" direction="in">
+            <type xmi:type="uml:Class" href="#EAID_ACTIVIDAD_01"/>
+          </ownedParameter>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="EAID_REG_RETURN" name="resultado" direction="return">
+            <type xmi:type="uml:Class" href="#EAID_ACTIVIDAD_01"/>
+          </ownedParameter>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="EAID_DEP_REG_ACT" name="registra" client="EAID_REGISTRO_01" supplier="EAID_ACTIVIDAD_01"/>
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <elements>
+      <element xmi:idref="EAPK_RF03_01" xmi:type="uml:Package" name="RF-03 - Registrar actividad" scope="public">
+        <model package2="EAPK_RF03_01" package="EAID_MODEL_RF03_01" tpos="0" ea_localid="1" ea_eleType="package"/>
+        <properties isSpecification="false" sType="Package" nType="0" scope="public"/>
+        <project author="Codex" version="1.0" phase="1.0" created="2026-11-16 00:00:00" modified="2026-11-16 00:00:00" complexity="1" status="Proposed"/>
+        <code gentype="Java"/><style/><tags/><xrefs/><extendedProperties tagged="0" package_name="RF-03 - Registrar actividad"/><packageproperties version="1.0"/><paths/><times created="2026-11-16 00:00:00" modified="2026-11-16 00:00:00"/><flags iscontrolled="FALSE" isprotected="FALSE" usedtd="FALSE" logxml="FALSE" packageFlags=""/>
+      </element>
+      <element xmi:idref="EAID_ACTIVIDAD_01" xmi:type="uml:Class" name="Actividad" scope="public">
+        <model package="EAPK_RF03_01" tpos="0" ea_localid="2" ea_eleType="element"/>
+        <properties isSpecification="false" sType="Class" nType="0" scope="public"/>
+        <project author="Codex" version="1.0" phase="1.0" created="2026-11-16 00:00:00" modified="2026-11-16 00:00:00" complexity="1" status="Proposed"/>
+        <code gentype="Java"/><style/><tags/><xrefs/><extendedProperties tagged="0" package_name="RF-03 - Registrar actividad"/><attributes>
+          <attribute xmi:idref="EAID_ACT_NOMBRE" name="nombre" scope="private"><model ea_localid="1"/><properties type="String" collection="false"/><documentation/><style/><tags/></attribute>
+          <attribute xmi:idref="EAID_ACT_CATEGORIA" name="categoria" scope="private"><model ea_localid="2"/><properties type="String" collection="false"/><documentation/><style/><tags/></attribute>
+          <attribute xmi:idref="EAID_ACT_FECHA" name="fecha" scope="private"><model ea_localid="3"/><properties type="Date" collection="false"/><documentation/><style/><tags/></attribute>
+          <attribute xmi:idref="EAID_ACT_HORAS" name="horasRealizadas" scope="private"><model ea_localid="4"/><properties type="Real" collection="false"/><documentation/><style/><tags/></attribute>
+          <attribute xmi:idref="EAID_ACT_HORARIO" name="horario" scope="private"><model ea_localid="5"/><properties type="String" collection="false"/><documentation/><style/><tags/></attribute>
+          <attribute xmi:idref="EAID_ACT_DESCRIPCION" name="descripcion" scope="private"><model ea_localid="6"/><properties type="String" collection="false"/><documentation/><style/><tags/></attribute>
+        </attributes><operations/><links/>
+      </element>
+      <element xmi:idref="EAID_REGISTRO_01" xmi:type="uml:Class" name="RegistroActividades" scope="public">
+        <model package="EAPK_RF03_01" tpos="0" ea_localid="3" ea_eleType="element"/><properties isSpecification="false" sType="Class" nType="0" scope="public"/><project author="Codex" version="1.0" phase="1.0" created="2026-11-16 00:00:00" modified="2026-11-16 00:00:00" complexity="1" status="Proposed"/><code gentype="Java"/><style/><tags/><xrefs/><extendedProperties tagged="0" package_name="RF-03 - Registrar actividad"/><attributes/><operations>
+          <operation xmi:idref="EAID_REG_OP" name="registrarActividad" scope="public"><model ea_localid="1"/><properties type="Actividad"/><documentation/><style/><tags/><parameters><parameter name="actividad" type="Actividad" kind="in"/><parameter name="resultado" type="Actividad" kind="return"/></parameters></operation>
+        </operations><links/>
+      </element>
+    </elements>
+    <connectors>
+      <connector xmi:idref="EAID_DEP_REG_ACT"><source xmi:idref="EAID_REGISTRO_01"><model ea_localid="3" type="Class" name="RegistroActividades"/><role visibility="Public" targetScope="instance"/><type aggregation="none" containment="Unspecified"/><constraints/><modifiers isOrdered="false" changeable="none" isNavigable="true"/><style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Navigable;"/><documentation/><xrefs/><tags/></source><target xmi:idref="EAID_ACTIVIDAD_01"><model ea_localid="2" type="Class" name="Actividad"/><role visibility="Public" targetScope="instance"/><type aggregation="none" containment="Unspecified"/><constraints/><modifiers isOrdered="false" changeable="none" isNavigable="true"/><style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Navigable;"/><documentation/><xrefs/><tags/></target><model ea_localid="1"/><properties name="registra" ea_type="Dependency"/><documentation/><appearance linemode="1" linecolor="-1" linewidth="0"/><labels/><extendedProperties/><style/><xrefs/><tags/></connector>
+    </connectors>
+    <diagrams>
+      <diagram xmi:id="EAID_DIAG_RF03_01">
+        <model package="EAPK_RF03_01" localID="1" owner="EAPK_RF03_01"/>
+        <properties name="RF-03 - Registrar actividad" type="Class"/>
+        <project author="Codex" version="1.0" created="2026-11-16 00:00:00" modified="2026-11-16 00:00:00"/>
+        <style1 value="ShowPrivate=1;ShowProtected=1;ShowPublic=1;HideRelationships=0;Locked=0;Border=1;HighlightForeign=1;PackageContents=1;ScalePrintImage=0;PPgs.cx=1;PPgs.cy=1;DocSize.cx=1000;DocSize.cy=700;ShowDetails=0;Orientation=L;Zoom=100;ShowTags=0;OpParams=1;VisibleAttributeDetail=0;ShowOpRetType=1;ShowIcons=1;HideProps=0;HideAtts=0;HideOps=0;ConnectorNotation=UML 2.1;ShowShape=1;ShowNotes=0;"/>
+        <style2 value="ExcludeRTF=0;DocAll=0;HideQuals=0;AttPkg=1;ShowNotes=0;VisibleAttributeDetail=0;ShowOpRetType=1;SuppressBrackets=0;Theme=:119;"/>
+        <swimlanes value="locked=false;orientation=0;width=0;inbar=false;names=false;color=-1;"/><matrixitems value="locked=false;matrixactive=false;swimlanesactive=false;kanbanactive=false;width=1;clrLine=0;"/><extendedProperties/>
+        <elements>
+          <element geometry="Left=60;Top=60;Right=350;Bottom=320;" subject="EAID_ACTIVIDAD_01" seqno="1" style="DUID=RF03A;"/>
+          <element geometry="Left=480;Top=110;Right=760;Bottom=260;" subject="EAID_REGISTRO_01" seqno="2" style="DUID=RF03B;"/>
+          <element geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_DEP_REG_ACT" style=";Hidden=0;"/>
+        </elements>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>
